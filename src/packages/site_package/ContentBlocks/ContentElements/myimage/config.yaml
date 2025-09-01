@@ -1,0 +1,34 @@
+name: danidani/textcolumns
+typeName: danidani_textcolumns
+group: default
+prefixFields: true
+prefixType: full
+basics:
+  - TYPO3/Appearance
+  - TYPO3/Links
+  - TYPO3/Categories
+fields:
+  - identifier: header
+    useExistingField: true
+    label: 'Header (It is NOT rendered in Frontend)'
+  - identifier: myimage
+    type: File
+    label: 'Image'
+    required: false
+    allowedFileTypes:
+      - png
+      - jpg
+    maxItems: 1
+  - identifier: mymobileimage
+    type: File
+    label: 'Image for mobile'
+    required: false
+    allowedFileTypes:
+      - png
+      - jpg
+    maxItems: 1
+  - identifier: makemewhite
+    type: Checkbox
+    label: 'Menu white over the image'
+    required: false
+    default: false

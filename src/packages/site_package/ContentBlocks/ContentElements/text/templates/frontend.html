@@ -1,0 +1,205 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:spaceless>
+    <div id="{f:if(condition: '{data.section}==default',then:'',else:'{data.section}')}" class="text_section font-bold bg-{f:if(condition: '{data.select} == two', then: '2')}{f:if(condition: '{data.select} == three', then: '3')} {f:if(condition: '{data.checkboxus}', then: 'pb-[25vw]')}">
+        <div class="px-2 py-3 md:p-3 grid grid-cols-12 {f:if(condition: '{data.checkboxus}', then: 'pb-[25vw]')}">
+            <f:if condition="{data.bigheadline}">
+                <f:then>
+                    <div class="col-span-12 md:col-span-10 lg:col-span-8 ish1-{data.h1}">
+                        <f:if condition="{data.h1}">
+                            <f:then>
+                                <h1 class="uppercase text-[9vw] md:text-[9.7vw] leading-[0.84] pb-0 md:pb-0 pt-0 md:pt-4">
+                                    <f:transform.html>{data.bigheadline}</f:transform.html>
+                                </h1>
+                            </f:then>
+                            <f:else>
+                                <h2 class="uppercase text-[9vw] md:text-[9.7vw] leading-[0.84] pb-0 md:pb-0 pt-0 md:pt-4">
+                                    <f:transform.html>{data.bigheadline}</f:transform.html>
+                                </h2>
+                            </f:else>
+                        </f:if>
+                    </div>
+                </f:then>
+            </f:if>
+            <f:if condition="{data.middleheadline}">
+                <f:then>
+                    <div class="middleheadline col-span-12 md:col-span-10 lg:col-span-8">
+                        <h2 class="uppercase text-[8vw] md:text-[5vw] leading-[0.84] pb-1 md:pb-1 pt-0 md:pt-3">
+                            <f:transform.html>{data.middleheadline}</f:transform.html>
+                        </h2>
+                    </div>
+                </f:then>
+            </f:if>
+            <f:if condition="{data.longtext}">
+                <f:then>
+                    <div class="longtext [&>a:hover]:italic longtext col-span-12 md:col-span-11 lg:col-span-10 [&>p]:text-[26px] md:[&>p]:text-[4.1vw] [&>p]:leading-[1] ![&>li]:text-[24px] !md:[&>li]:text-[4.1vw] ![&>li]:leading-[1] pb-0 md:pb-3 {f:if(condition: '{data.checkssiu}',then:'pt-0 md:pt-3 ')} {f:if(condition: '{data.givethelongtextfullwidth}',then:'md:col-span-11 lg:col-span-11')}">
+                        <f:format.raw>{data.longtext}</f:format.raw>
+
+
+                        <f:if condition="{data.longtext2}">
+                            <f:then>
+                                <!-- Toggle button (Flowbite) -->
+                                <button
+                                        type="button"
+                                        class="group mt-3 inline-flex items-center gap-2 underline underline-offset-2"
+                                        data-collapse-toggle="lt-{data.uid}"
+                                        aria-controls="lt-{data.uid}"
+                                        aria-expanded="false">
+                                    <!-- optional chevron -->
+                                    <f:image
+                                            src="EXT:site_package/Resources/Public/Images/arrow-down.svg"
+                                            alt="Arrow icon"
+                                            class="h-4 w-4 transition-transform group-aria-expanded:rotate-180"
+                                    />
+                                    <span class="group-aria-expanded:hidden">Mehr</span>
+                                    <span class="hidden group-aria-expanded:inline">Weniger</span>
+
+                                </button>
+
+                                <!-- Collapsible content -->
+                                <div id="lt-{data.uid}" class="pt-2 hidden mt-2 overflow-hidden transition-all [&>p]:text-[26px] md:[&>p]:text-[4.1vw] [&>p]:leading-[1] ![&>li]:text-[24px] !md:[&>li]:text-[4.1vw] ![&>li]:leading-[1]">
+                                    <f:format.raw>{data.longtext2}</f:format.raw>
+                                </div>
+
+                            </f:then>
+                        </f:if>
+                    </div>
+                </f:then>
+            </f:if>
+            <f:if condition="{data.normaltext}">
+                <f:then>
+                    <div class=" normaltext also_for_normal_text [&>a:hover]:italic col-span-12 md:col-span-7 lg:col-span-7 [&>p]:text-[19px] md:[&>p]:text-[2.2vw] [&>p]:leading-[1]">
+                        <f:format.raw>{data.normaltext}</f:format.raw>
+                    </div>  
+                </f:then>
+            </f:if>
+        </div>
+
+    </div>
+    <f:if condition="{data.textelements}">
+        <f:then>
+            <div class="px-2 py-3 md:p-3 grid grid-cols-12 pt-3">
+                <div class="col-span-12 md:col-span-10">
+                    <div class="text-[42px] font-bold md:text-[2.7vw] leading-[1] pb-1 md:pb-3 ">
+                        <button
+                                type="button"
+                                class="group mt-3 inline-flex items-start gap-2 underline underline-offset-2"
+                                data-collapse-toggle="lt-{data.rawRecord.uid}"
+                                aria-controls="lt-{data.rawRecord.uid}"
+                                aria-expanded="false">
+                            <!-- optional chevron -->
+                            <f:image
+                                    src="EXT:site_package/Resources/Public/Images/arrow-down.svg"
+                                    alt="Arrow icon"
+                                    class="mt-1 h-4 w-4 transition-transform group-aria-expanded:rotate-180"
+                            />
+                            <div class="text-start [&>p]:text-[36px] md:[&>p]:text-[4.1vw] [&>p]:leading-[1] ![&>li]:text-[24px] !md:[&>li]:text-[4.1vw] ![&>li]:leading-[1]">
+                                <p class="text-left">{data.headline1}</p>
+                            </div>
+
+                        </button>
+                        <!-- Collapsible content -->
+
+                        <div id="lt-{data.rawRecord.uid}" class="mt-2 text-black hidden overflow-hidden transition-all [&>p]:mb-[0.7rem]">
+                            <div class="pl-5 grid grid-cols-12 pt-3">
+                                <f:for each="{data.textelements}" as="textelement">
+                                    <div class="col-span-12 md:col-span-6 pr-0 md:pr-12 pb-3 md:pb-5 font-bold pt-3 md:pt-2">
+                                        <div class="text-[31px] font-bold md:text-[2.7vw] leading-[1] pb-1 md:pb-3 uppercase">{textelement.title}</div>
+                                        <div class="[&>p]:text-[19px] md:[&>p]:text-[1.7vw] [&>p]:leading-[1]">
+                                            <f:format.raw>{textelement.text}</f:format.raw>
+                                        </div>
+                                    </div>
+                                </f:for>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </f:then>
+    </f:if>
+    <f:if condition="{data.textelements2}">
+        <f:then>
+            <div class="px-2 py-3 md:p-3 grid grid-cols-12 pt-3">
+                <div class="col-span-12 md:col-span-10">
+                    <div class="text-[42px] font-bold md:text-[2.7vw] leading-[1] pb-1 md:pb-3 ">
+                        <button
+                                type="button"
+                                class="group mt-3 inline-flex items-start gap-2 underline underline-offset-2"
+                                data-collapse-toggle="lt2-{data.rawRecord.uid}"
+                                aria-controls="lt2-{data.rawRecord.uid}"
+                                aria-expanded="false">
+                            <!-- optional chevron -->
+                            <f:image
+                                    src="EXT:site_package/Resources/Public/Images/arrow-down.svg"
+                                    alt="Arrow icon"
+                                    class="mt-1 h-4 w-4 transition-transform group-aria-expanded:rotate-180"
+                            />
+                            <div class="text-start [&>p]:text-[36px] md:[&>p]:text-[4.1vw] [&>p]:leading-[1] ![&>li]:text-[24px] !md:[&>li]:text-[4.1vw] ![&>li]:leading-[1]">
+                                <p class="text-left">{data.headline2}</p>
+                            </div>
+
+                        </button>
+                        <!-- Collapsible content -->
+
+                        <div id="lt2-{data.rawRecord.uid}" class="mt-2 text-black hidden overflow-hidden transition-all [&>p]:mb-[0.7rem]">
+                            <div class="pl-5  grid grid-cols-12 pt-3">
+                                <f:for each="{data.textelements2}" as="textelement2">
+                                    <div class="col-span-12 md:col-span-6 pr-0 md:pr-12 pb-3 md:pb-5 font-bold pt-3 md:pt-2">
+                                        <div class="text-[31px] font-bold md:text-[2.7vw] leading-[1] pb-1 md:pb-3 uppercase">{textelement2.title}</div>
+                                        <div class="[&>p]:text-[19px] md:[&>p]:text-[1.7vw] [&>p]:leading-[1]">
+                                            <f:format.raw>{textelement2.text}</f:format.raw>
+                                        </div>
+                                    </div>
+                                </f:for>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </f:then>
+    </f:if>
+    <f:if condition="{data.textelements3}">
+        <f:then>
+            <div class="px-2 py-3 md:p-3 grid grid-cols-12 pt-3">
+                <div class="col-span-12 md:col-span-10">
+                    <div class="text-[42px] font-bold md:text-[2.7vw] leading-[1] pb-1 md:pb-3 ">
+                        <button
+                                type="button"
+                                class="group mt-3 inline-flex items-start gap-2 underline underline-offset-2"
+                                data-collapse-toggle="lt3-{data.rawRecord.uid}"
+                                aria-controls="lt3-{data.rawRecord.uid}"
+                                aria-expanded="false">
+                            <!-- optional chevron -->
+                            <f:image
+                                    src="EXT:site_package/Resources/Public/Images/arrow-down.svg"
+                                    alt="Arrow icon"
+                                    class="mt-1 h-4 w-4 transition-transform group-aria-expanded:rotate-180"
+                            />
+                            <div class="text-start [&>p]:text-[36px] md:[&>p]:text-[4.1vw] [&>p]:leading-[1] ![&>li]:text-[24px] !md:[&>li]:text-[4.1vw] ![&>li]:leading-[1]">
+                                <p class="text-start">{data.headline3}</p>
+                            </div>
+
+                        </button>
+                        <!-- Collapsible content -->
+
+                        <div id="lt3-{data.rawRecord.uid}" class="mt-2 text-black hidden overflow-hidden transition-all [&>p]:mb-[0.7rem]">
+                            <div class="pl-5 grid grid-cols-12 pt-3">
+                                <f:for each="{data.textelements3}" as="textelement3">
+                                    <div class="col-span-12 md:col-span-6 pr-0 md:pr-12 pb-3 md:pb-5 font-bold pt-3 md:pt-2">
+                                        <div class="text-[31px] font-bold md:text-[2.7vw] leading-[1] pb-1 md:pb-3 uppercase">{textelement3.title}</div>
+                                        <div class="[&>p]:text-[19px] md:[&>p]:text-[1.7vw] [&>p]:leading-[1]">
+                                            <f:format.raw>{textelement3.text}</f:format.raw>
+                                        </div>
+                                    </div>
+                                </f:for>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </f:then>
+    </f:if>
+</f:spaceless>
+</html>

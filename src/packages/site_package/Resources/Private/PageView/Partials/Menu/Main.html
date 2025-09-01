@@ -1,0 +1,132 @@
+
+<f:if condition="{media}">
+    <f:then>
+        <f:for each="{media}" as="image">
+            <div class="home-wrapper min-h-screen flex items-center justify-center relative" style="background-image: url(fileadmin{image.originalFile.identifier})">
+                <div class="absolute top-0 left-0 w-full">
+                    <!-- Navigation menu -->
+                    <div class="">
+                        <nav class="bg-transparent duration-300 ease-in-out" id="navbar-my-nav">
+                            <div class="flex flex-wrap items-center justify-between mx-auto p-3 md:p-3 md:pt-2">
+                                <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                                    
+                                </a>
+                                <button id="burger-btn" type="button" class="inline-flex items-center p-2 w-10 h-2 md:h-10 justify-center text-white md:hidden focus:outline-none relative z-50" aria-controls="navbar-default" aria-expanded="false">
+                                    <span class="sr-only"></span>
+                                    <div class="w-6 h-6 relative">
+                                        <span class="absolute h-0.5 w-full bg-white transition-all duration-300 ease-in-out top-[50%] -translate-y-2 burger-line" style="transform: translateY(-8px)"></span>
+                                        <span class="absolute h-0.5 w-full bg-white transition-all duration-300 ease-in-out top-[50%] translate-y-1 burger-line" style="transform: translateY(4px)"></span>
+                                    </div>
+                                </button>
+                                <div id="navbar-default" class="invisible opacity-0 fixed inset-0 w-full md:!visible md:!opacity-100 md:static md:block md:w-auto z-40 transition-all duration-300 overflow-y-auto md:overflow-visible">
+
+                                    <ul class="checkwiththis font-medium flex flex-col items-center justify-center p-0 m-0 border-0 bg-[#FF5E23] md:bg-transparent md:flex-row  rtl:space-x-reverse md:mt-0 md:p-0 min-h-screen md:min-h-0 !pb-12">
+                                        <li class="signet-home pt-10 mb-2 md:mb-0 md:hidden pb-5 md:pb-8 md:pb-0">
+                                            <f:link.page pageUid="1" class="">
+                                                <f:image src="EXT:site_package/Resources/Public/Images/logo-black.svg" alt="Logo" class="w-[80vw] h-auto"/>
+                                            </f:link.page>
+                                        </li>
+                                        <f:cObject typoscriptObjectPath="lib.mainNavigation" />
+                                        <span class="tocheckifthisiswhite"></span>
+                                        
+                                        <!-- Mobile Social Media Links -->
+                                        <div class="absolute bottom-0 right-0 p-3 flex flex-row gap-2 md:hidden">
+                                            <a href="/" target="_blank" class="w-4 h-4 pointer-events-none">
+                                                <f:image src="EXT:site_package/Resources/Public/Images/icon-1-black.svg" alt="Instagram" class="w-4 h-4" />
+                                            </a>
+                                            <a href="/" target="_blank" class="w-4 h-4 pointer-events-none">
+                                                <f:image src="EXT:site_package/Resources/Public/Images/icon-2-black.svg" alt="Linkedin" class="w-4 h-4" />
+                                            </a>
+                                            <a href="/" target="_blank" class="w-4 h-4 pointer-events-none">
+                                                <f:image src="EXT:site_package/Resources/Public/Images/icon-3-black.svg" alt="Tiktok" class="w-4 h-4" />
+                                            </a>
+                                        </div>
+                                    </ul>
+                                </div>
+                            
+                            </div>
+                        </nav>
+  
+                    </div>
+                </div>
+
+                <!-- Add social media links -->
+                <div class="absolute bottom-0 right-0 p-3 flex flex-row gap-2">
+                    <a href="/" target="_blank" class="w-4 h-4 pointer-events-none">
+                        <f:image src="EXT:site_package/Resources/Public/Images/icon-1.svg" alt="Instagram" class="w-4 h-4" />
+                    </a>
+                    <a href="/" target="_blank" class="w-4 h-4 pointer-events-none">
+                        <f:image src="EXT:site_package/Resources/Public/Images/icon-2.svg" alt="Linkedin" class="w-4 h-4" />
+                    </a>
+                    <a href="/" target="_blank" class="w-4 h-4 pointer-events-none">
+                        <f:image src="EXT:site_package/Resources/Public/Images/icon-3.svg" alt="Tiktok" class="w-4 h-4" />
+                    </a>
+                </div>
+                
+                <div class="signet-home">
+                    <f:link.page pageUid="1" class="">
+                        <f:image src="EXT:site_package/Resources/Public/Images/logo-white.svg" 
+                                alt="Dylan | Entertainment industry insider Logo" 
+                                class="w-full h-auto object-contain"/>
+                    </f:link.page>
+                </div>
+            </div>
+        </f:for>
+    </f:then>
+    <f:else>
+        <!-- ELSE -->
+        <div class="flex items-center justify-center relative pb-[200px]">
+            <div class="absolute top-0 left-0 w-full top-0 left-0 w-full">
+                <!-- Navigation menu -->
+                <div class="">
+                    <nav class="bg-transparent duration-300 ease-in-out" id="navbar-my-nav">
+                        <div class="flex flex-wrap items-start justify-between mx-auto p-3 md:p-3 md:pt-2">
+                            
+                                <f:link.page pageUid="1" class=" flex items-center space-x-3 rtl:space-x-reverse">
+                                    <f:image src="EXT:site_package/Resources/Public/Images/logo-black.svg" 
+                                            alt="Dylan | Entertainment industry insider Logo" 
+                                            class="w-auto h-24 dontseeme"/>
+                                </f:link.page>
+                            
+                            <button id="burger-btn" type="button" class="inline-flex items-center p-2 w-10 h-2 md:h-10 justify-center text-black md:hidden focus:outline-none relative z-50" aria-controls="navbar-default" aria-expanded="false">
+                                <span class="sr-only"></span>
+                                <div class="w-6 h-6 relative">
+                                    <span class="absolute h-0.5 w-full bg-black transition-all duration-300 ease-in-out top-[50%] -translate-y-2 burger-line" style="transform: translateY(-8px)"></span>
+                                    <span class="absolute h-0.5 w-full bg-black transition-all duration-300 ease-in-out top-[50%] translate-y-1 burger-line" style="transform: translateY(4px)"></span>
+                                </div>
+                            </button>
+                            <div id="navbar-default" class="visible opacity-100 static w-auto [@media(max-width:767.9px)]:invisible [@media(max-width:767.9px)]:opacity-0 [@media(max-width:767.9px)]:fixed [@media(max-width:767.9px)]:inset-0 [@media(max-width:767.9px)]:w-full z-40 transition-all duration-300">
+                                <ul class="checkwiththis black-like-me font-medium flex flex-col items-center justify-center p-0 m-0 border-0 bg-[#FF5E23] md:bg-transparent md:flex-row rtl:space-x-reverse md:mt-0 md:p-0 min-h-screen md:min-h-0">
+                                    <li class="signet-home pt-10 mb-2 md:mb-0 md:hidden pb-8 md:pb-0">
+                                        <f:link.page pageUid="1" class="">
+                                            <f:image src="EXT:site_package/Resources/Public/Images/logo-black.svg" alt="Logo" class="w-[80vw] h-auto"/>
+                                        </f:link.page>
+                                    </li>
+                                    <f:cObject typoscriptObjectPath="lib.mainNavigation" />
+                                    
+                                    <!-- Mobile Social Media Links -->
+                                    <div class="absolute bottom-0 right-0 p-3 flex flex-row gap-2 md:hidden">
+                                        <a href="/" target="_blank" class="w-4 h-4 pointer-events-none">
+                                            <f:image src="EXT:site_package/Resources/Public/Images/icon-1-black.svg" alt="Instagram" class="w-4 h-4" />
+                                        </a>
+                                        <a href="/" target="_blank" class="w-4 h-4 pointer-events-none">
+                                            <f:image src="EXT:site_package/Resources/Public/Images/icon-2-black.svg" alt="Linkedin" class="w-4 h-4" />
+                                        </a>
+                                        <a href="/" target="_blank" class="w-4 h-4 pointer-events-none">
+                                            <f:image src="EXT:site_package/Resources/Public/Images/icon-3-black.svg" alt="Tiktok" class="w-4 h-4" />
+                                        </a>
+                                    </div>
+                                </ul>
+                            </div>
+                        
+                        </div>
+                    </nav>
+
+                </div>
+            </div>
+            
+           
+        </div>
+    </f:else>
+</f:if>
+

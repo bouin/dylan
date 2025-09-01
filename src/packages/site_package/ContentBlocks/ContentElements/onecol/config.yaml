@@ -1,0 +1,19 @@
+name: danidani/onecol
+typeName: danidani_onecol
+group: default
+prefixFields: true
+prefixType: full
+basics:
+  - TYPO3/Appearance
+  - TYPO3/Links
+  - TYPO3/Categories
+fields:
+  - identifier: header
+    useExistingField: true
+    label: 'Header (It is NOT rendered in Frontend)'
+  - identifier: text-for-one-column
+    type: Textarea
+    enableRichtext: true
+    label: 'Text for the one column'
+    required: false
+    richtextConfiguration: full

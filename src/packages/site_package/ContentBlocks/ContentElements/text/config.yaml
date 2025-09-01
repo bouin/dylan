@@ -1,0 +1,135 @@
+name: danidani/text
+typeName: danidani_text
+group: default
+prefixFields: true
+prefixType: full
+basics:
+  - TYPO3/Appearance
+  - TYPO3/Links
+  - TYPO3/Categories
+fields:
+  - identifier: header
+    useExistingField: true
+    label: 'Header (It is NOT rendered in Frontend)'
+  - identifier: bigheadline
+    type: Text
+    label: 'Big Headline'
+    required: false
+  - identifier: middleheadline
+    type: Text
+    label: 'Middle Size Headline'
+    required: false
+  - identifier: select
+    type: Select
+    renderType: selectSingle
+    items:
+      - label: 'White color'
+        value: one
+      - label: 'Yellow color'
+        value: two
+      - label: 'Orange color'
+        value: three
+  - identifier: longtext
+    type: Textarea
+    enableRichtext: true
+    label: 'Text for the first column'
+    required: false
+    richtextConfiguration: full
+  - identifier: checkboxus
+    type: Checkbox
+    label: 'Large padding bottom?'
+    required: false
+    default: false
+  - identifier: normaltext
+    type: Textarea
+    enableRichtext: true
+    label: 'Normal text'
+    required: false
+    richtextConfiguration: full
+  - identifier: longtext2
+    type: Textarea
+    enableRichtext: true
+    label: 'Text appears when the Show more button is pressed.'
+    required: false
+    richtextConfiguration: full
+  - identifier: headline1
+    type: Text
+    label: 'Title for first column'
+    required: false
+  - identifier: textelements
+    type: Collection
+    labelField: text
+    label: 'First column'
+    fields:
+      - identifier: title
+        type: Text
+        label: 'Title'
+        required: false
+      - identifier: text
+        type: Textarea
+        enableRichtext: true
+        label: 'Description'
+        required: false
+  - identifier: headline2
+    type: Text
+    label: 'Title for first column'
+    required: false
+  - identifier: textelements2
+    type: Collection
+    labelField: text
+    label: 'Second column'
+    fields:
+      - identifier: title
+        type: Text
+        label: 'Title'
+        required: false
+      - identifier: text
+        type: Textarea
+        enableRichtext: true
+        label: 'Description'
+        required: false
+  - identifier: headline3
+    type: Text
+    label: 'Title for first column'
+    required: false
+  - identifier: textelements3
+    type: Collection
+    labelField: text
+    label: 'Third column'
+    fields:
+      - identifier: title
+        type: Text
+        label: 'Title'
+        required: false
+      - identifier: text
+        type: Textarea
+        enableRichtext: true
+        label: 'Description'
+        required: false
+  - identifier: section
+    type: Select
+    renderType: selectSingle
+    items:
+      - label: 'Choose a menu section'
+        value: default
+      - label: 'Our offer'
+        value: ouroffer
+      - label: 'Affective Marketing'
+        value: affectivemarketing
+      - label: 'About'
+        value: about
+  - identifier: checkssiu
+    type: Checkbox
+    label: 'Yellow space? (better paddings)'
+    required: false
+    default: false
+  - identifier: givethelongtextfullwidth
+    type: Checkbox
+    label: 'Give the text full width'
+    required: false
+    default: false
+  - identifier: h1
+    type: Checkbox
+    label: 'Make the first headline a h1 (important for SEO)?'
+    required: false
+    default: false

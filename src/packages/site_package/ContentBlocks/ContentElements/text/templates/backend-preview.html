@@ -1,0 +1,73 @@
+<html xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Preview"/>
+
+<f:section name="Header">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}"><h1>{data.header}</h1></be:link.editRecord>
+</f:section>
+
+<f:section name="Content">
+    <div class="grid grid-12 p-3 md:p-5 pb-8 md:pb-12 pt-3 md:pt-10 pb-3 md:pb-18">
+        <div class="text_section font-bold bg-{f:if(condition: '{data.select} == two', then: '2')}{f:if(condition: '{data.select} == three', then: '3')} {f:if(condition: '{data.checkboxus}', then: 'pb-[25vw]')}">
+            <div class="p-3 md:p-3 grid grid-cols-12 {f:if(condition: '{data.checkboxus}', then: 'pb-[25vw]')}">
+                <f:if condition="{data.bigheadline}">
+                    <f:then>
+                        <div class="col-span-12 md:col-span-10 lg:col-span-8">
+                            <h2 class="uppercase text-[62px] md:text-[12vw] leading-[0.84] pb-0 md:pb-1">
+                                <f:transform.html>{data.bigheadline}</f:transform.html>
+                            </h2>
+                        </div>
+                    </f:then>
+                </f:if>
+                <f:if condition="{data.middleheadline}">
+                    <f:then>
+                        <div class="col-span-12 md:col-span-10 lg:col-span-8">
+                            <h2 class="uppercase text-[45px] md:text-[7vw] leading-[0.84] pb-0 md:pb-1 ">
+                                <f:transform.html>{data.middleheadline}</f:transform.html>
+                            </h2>
+                        </div>
+                    </f:then>
+                </f:if>
+                <f:if condition="{data.longtext}">
+                    <f:then>
+                        <div class="[&>a:hover]:italic longtext col-span-12 {f:if(condition: '{data.longtext2}', then: 'md:col-span-12 pr-6', else: 'md:col-span-11 lg:col-span-10')}  [&>p]:text-[24px] md:[&>p]:text-[4.1vw] [&>p]:leading-[1] ![&>li]:text-[24px] !md:[&>li]:text-[4.1vw] ![&>li]:leading-[1]">
+                            <f:format.raw>{data.longtext}</f:format.raw>
+                        </div>  
+                    </f:then>
+                </f:if>
+                <f:if condition="{data.normaltext}">
+                    <f:then>
+                        <div class="also_for_normal_text [&>a:hover]:italic col-span-12 md:col-span-7 lg:col-span-7 [&>p]:text-[19px] md:[&>p]:text-[2.2vw] [&>p]:leading-[1]">
+                            <f:format.raw>{data.normaltext}</f:format.raw>
+                        </div>  
+                    </f:then>
+                </f:if>
+            </div>
+            <f:if condition="{data.longtext2}">
+                <f:then>
+                    <div class="[&>a:hover]:italic p-3 md:p-3 grid grid-cols-12 !pt-[12vw]">
+                        <div class="col-span-12 md:col-span-11 lg:col-span-10 [&>p]:text-[24px] md:[&>p]:text-[4.1vw] [&>p]:leading-[1]">
+                            <f:format.raw>{data.longtext2}</f:format.raw>
+                        </div>  
+                    </div>
+                </f:then>
+            </f:if>
+        </div>
+        <f:if condition="{data.textelements}">
+            <f:then>
+                <div class="p-3 md:p-3 grid grid-cols-12 !pt-3">
+                    <f:for each="{data.textelements}" as="textelement">
+                        <div class="col-span-12 md:col-span-4 pr-0 md:pr-12 pb-5 font-bold pt-6">
+                            <h3 class="text-[21px] font-bold md:text-[2.7vw] leading-[1] pb-4 uppercase">{textelement.title}</h3>
+                            <div class="[&>p]:text-[19px] md:[&>p]:text-[1.7vw] [&>p]:leading-[1]">
+                                <f:format.raw>{textelement.text}</f:format.raw>
+                            </div>
+                        </div>
+                    </f:for>
+                </div>
+            </f:then>
+        </f:if>
+    </div>
+</f:section>
+
+</html>

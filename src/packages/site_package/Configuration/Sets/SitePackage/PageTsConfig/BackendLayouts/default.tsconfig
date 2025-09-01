@@ -1,0 +1,30 @@
+#
+# BACKENDLAYOUT: DEFAULT
+#
+mod {
+    web_layout {
+        BackendLayouts {
+            default {
+                title = Main Layout
+                config {
+                    backend_layout {
+                        colCount = 1
+                        rowCount = 1
+                        rows {
+                            1 {
+                                columns {
+                                    1 {
+                                        name = One Col
+                                        colPos = 0
+                                        identifier = main
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                icon = EXT:site_package/Resources/Public/Icons/BackendLayouts/default.png
+            }
+        }
+    }
+}

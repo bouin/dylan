@@ -1,0 +1,46 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:spaceless>
+    <f:if condition="{data.myimage}">
+        <f:then>
+            <div class="hidden opacity-0 md:block md:opacity-100">
+                <f:for each="{data.myimage}" as="image">
+                    <div class="hero-section flex items-center justify-center relative hidden md:block {f:if(condition: '{data.makemewhite}',then:'makemewhite')}">
+                        <!-- Desktop background -->
+                        <f:image image="{image.originalFile}" class="w-full h-full object-cover" width="1920c" height="1220c" alt="{image.alternative}" />
+                    </div>
+
+                    <!-- Rest of your content -->
+                    <div class="absolute top-0 left-0 w-full">
+                        <!-- Navigation menu -->
+                    </div>
+
+                    <div class="text-home signet-home relative z-10">
+                        <!-- Logo -->
+                    </div>
+                </f:for>
+            </div>
+            </div>
+
+
+        </f:then>
+        
+    </f:if>
+
+    <f:if condition="{data.mymobileimage}">
+        <f:then>
+            <div class="block opacity-100 md:hidden md:opacity-0">
+                <f:for each="{data.mymobileimage}" as="image">
+
+                    <!-- Mobile background - taller version -->
+                    <div class="md:hidden inset-0 w-full h-[120vh] max-h-[600px]">
+                        <div class="w-full h-full bg-cover bg-center bg-no-repeat" style="background-image: url(fileadmin{image.originalFile.identifier})"></div>
+                    </div>
+
+                </f:for>
+            </div>
+        </f:then>
+
+    </f:if>
+
+</f:spaceless>
+</html>

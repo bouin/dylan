@@ -1,0 +1,98 @@
+################
+#### CONFIG ####
+################
+
+
+plugin.tx_seo {
+    config {
+        xmlSitemap {
+            sitemaps {
+                pages {
+                    config {
+                        additionalWhere = 
+                        rootPage = 1
+                        priority {
+                            1 = 1.0
+                        }
+                        excludePagesRecursive = 
+                        excludePages = 
+                        excludedDoktypes = 
+                    }
+                }
+            }
+        }
+    }
+}
+
+# Enable debug in typo3
+config.contentObjectExceptionHandler = 0
+
+config {
+    spamProtectEmailAddresses = 2
+    spamProtectEmailAddresses_atSubst = (at)
+    sys_language_mode = content_fallback
+    absRefPrefix = auto
+    no_cache = 1
+    uniqueLinkVars = 1
+    pageTitleFirst = 1
+    linkVars = L
+    prefixLocalAnchors = {$config.prefixLocalAnchors}
+    renderCharset = utf-8
+    metaCharset = utf-8
+    doctype = html5
+    removeDefaultJS = {$config.removeDefaultJS}
+    inlineStyle2TempFile = 1
+    admPanel = 0
+    debug = 0
+    cache_period = 86400
+    sendCacheHeaders = {$config.sendCacheHeaders}
+    intTarget =
+    extTarget =
+    disablePrefixComment = 1
+    index_enable = 1
+    index_externals = 1
+    index_metatags = 1
+    headerComment = {$config.headerComment}
+
+    // Disable Image Upscaling
+    noScaleUp = 1
+
+    // Compression and Concatenation of CSS and JS Files
+    compressJs = 0
+    compressCss = 0
+    concatenateJs = 0
+    concatenateCss = 0
+}
+
+plugin.tx_news {
+    view {
+        templateRootPath = EXT:site_package/Resources/Private/News/Templates/
+        partialRootPath = EXT:site_package/Resources/Private/News/Partials/
+        layoutRootPath = EXT:site_package/Resources/Private/News/Layouts/
+    }
+}
+
+
+//MENU
+
+lib.mainNavigation = HMENU
+lib.mainNavigation {
+    special = directory
+    special.value = 1,2,3,4
+    
+    1 = TMENU
+    1 {
+        NO = 1
+        NO {
+            wrapItemAndSub = <li class="px-8 py-2 md:p-0 text-center uppercase font-bold"><span class="menu-item">|</span></li>
+            ATagParams = class="block text-black !text-[40px] md:!text-[24px] md:text-white hover:italic"
+            ATagTitle.field = title
+        }
+
+        ACT < .NO
+        ACT {
+            wrapItemAndSub = <li class="px-8 py-2 md:p-0 text-center uppercase font-bold"><span class="menu-item">|</span></li>
+            ATagParams = class="block text-black !text-[40px] md:!text-[24px] leading: md:text-white hover:italic" aria-current="page"
+        }
+    }
+}

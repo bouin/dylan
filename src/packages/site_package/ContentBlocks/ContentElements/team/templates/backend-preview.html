@@ -1,0 +1,69 @@
+<html xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Preview"/>
+
+<f:section name="Header">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}"><h1>{data.header}</h1></be:link.editRecord>
+</f:section>
+
+<f:section name="Content">
+    <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+    <f:spaceless>
+        <div class="bg-[#FF5E23] font-bold p-2 md:p-3 !pb-3 !pt-3 md:!pb-6 md:!pt-6" id="team">
+            <f:if condition="{data.teammembers}">
+                <f:then>
+                    <f:for each="{data.teammembers}" as="teammember" iteration="index">
+
+                        <div class="text-black {f:if(condition: '{index.cycle} == 1', then: '', else: 'pt-8 md:pt-12')}">
+
+                            <h2 class="uppercase pb-2 font-bold text-[8vw] md:text-[6vw] leading-[1] pr-0 md:pr-[30%] index-{index.cycle} {f:if(condition: '{index.cycle} == 3', then: '', else: '!leading-[0.84]')}">
+                                <f:transform.html>{teammember.name}</f:transform.html>
+                            </h2>
+
+                            <div class="grid grid-cols-12">
+                                <div class="col-span-12 md:col-span-4">
+                                    <f:for each="{teammember.imgteam}" as="image">
+                                        <f:image image="{image.originalFile}" class="pt-3 pb-3 w-full h-auto" width="980c" height="1468c"/>
+                                    </f:for>
+                                </div>
+                            </div>
+
+                            <div class="text-black mt-3">
+                                <f:transform.html>{teammember.text}</f:transform.html>
+                            </div>
+
+                            <f:if condition="{teammember.emailus}">
+                                <a class="underline hover:italic" href="mailto:{teammember.emailus}">Mail</a>
+                            </f:if>
+                            <f:if condition="{teammember.moreabout}">
+                                <div class="grid grid-cols-12">
+                                    <div class="col-span-12 md:col-span-8">
+                                        <!-- Toggle button (Flowbite) -->
+                                        <button
+                                                type="button"
+                                                class="group mt-3 inline-flex items-center gap-2 underline underline-offset-2"
+                                                data-collapse-toggle="lt-{data.uid}-{index.cycle}"
+                                                aria-controls="lt-{data.uid}-{index.cycle}"
+                                                aria-expanded="false">
+                                            <!-- optional chevron -->
+
+                                        </button>
+
+                                        <!-- Collapsible content -->
+                                        <div id="lt-{data.uid}-{index.cycle}" class="mt-2 text-black hidden overflow-hidden transition-all [&>p]:mb-[0.7rem]">
+                                            <f:format.raw>{teammember.moreabout}</f:format.raw>
+                                        </div>
+                                    </div>
+                                </div>
+                            </f:if>
+                        </div>
+                    </f:for>
+                </f:then>
+            </f:if>
+        </div>
+    </f:spaceless>
+    </html>
+
+</f:section>
+
+</html>

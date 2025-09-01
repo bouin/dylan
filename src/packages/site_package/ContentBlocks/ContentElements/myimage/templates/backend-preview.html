@@ -1,0 +1,28 @@
+<html xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Preview"/>
+
+<f:section name="Header">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}"><h1>{data.header}</h1></be:link.editRecord>
+</f:section>
+
+<f:section name="Content">
+    <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:spaceless>
+    <f:if condition="{data.myimage}">
+        <f:then>
+            <f:for each="{data.myimage}" as="image">
+                <div class="hero-section d-flex align-items-center justify-content-center position-relative d-none d-md-block">
+                    <!-- Desktop background -->
+                    <f:image image="{image.originalFile}" class="w-100 h-100 object-fit-cover" width="1920c" height="1280c"/>
+                </div>
+            </f:for>
+        </f:then>
+        
+    </f:if>
+</f:spaceless>
+</html>
+
+</f:section>
+
+</html>
